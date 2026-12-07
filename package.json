@@ -9,14 +9,14 @@
     "dev": "bun run build:fonts && bunx tailwindcss -i ./src/css/main.css -o ./app/static/dist/main.css --watch"
   },
   "devDependencies": {
-    "@tabler/icons-webfont": "^3.53.0",
+    "@tabler/icons-webfont": "^3.55.0",
     "@tailwindcss/cli": "^4.3.5",
-    "autoprefixer": "^10.7.0",
-    "postcss": "^8.5.33",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5"
   },
   "dependencies": {
     "@shopify/app": "^3.58.2",
-    "@shopify/cli": "^5.1.0"
+    "@shopify/cli": "^5.2.1"
   }
 }
