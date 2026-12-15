@@ -125,17 +125,23 @@ class TestProviderTags:
         """Test that a disposable domain gets exactly the disposable tag."""
         assert classify_email("x@mailinator.com") == [EmailTag.DISPOSABLE]
 
-    def test_disposable_beats_free_when_domain_in_both(self) -> None:
+    def test_disposable_beats_free_when_domain_in_both(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         """Test that a domain in both databases is tagged disposable only.
 
-        21cn.com is present in FREE_EMAIL_DOMAINS and in the
-        disposable-email-domains blocklist, so it proves precedence.
+        The upstream disposable-email-domains blocklist changes between
+        releases, so the overlap is set up here instead of relying on a
+        domain that happens to be in both lists today.
         """
-        from disposable_email_domains import blocklist
+        from webhooks.utils import email_classifier
 
-        assert "21cn.com" in FREE_EMAIL_DOMAINS
-        assert "21cn.com" in blocklist
-        assert classify_email("x@21cn.com") == [EmailTag.DISPOSABLE]
+        domain = "gmail.com"
+        assert domain in FREE_EMAIL_DOMAINS
+        monkeypatch.setattr(
+            email_classifier, "blocklist", set(email_classifier.blocklist) | {domain}
+        )
+        assert classify_email(f"x@{domain}") == [EmailTag.DISPOSABLE]
 
     def test_cc_free_provider_is_not_institutional(self) -> None:
         """Test a ccTLD free provider gets only the free tag."""
